@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário Arco-Íris </title>
+  <style>
+    /* Fundo gradiente arco-íris */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1b0138, #7873f5, #4ade80, #facc15, #f97316, #ef4444);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Container branco com sombra */
+    .container {
+      background-color: rgb(253, 154, 240);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      background: linear-gradient(to right, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border: 2px solid #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+      background-color: #b096ec;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: linear-gradient(to right, #4ade80, #22d3ee, #a78bfa);
+      background-size: 200% auto;
+      color: rgb(163, 178, 245);
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-position 0.5s;
+    }
+
+    button:hover:enabled {
+      background-position: right center;
+    }
+
+    button:disabled {
+      background: #ccc;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    #mensagem-sucesso {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #065f46;
+      background-color: #d1fae5;
+      display: inline-block;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contato 🌈</h1>
+    <form id="formulario" novalidate>
+      <div>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+      </div>
+
+      <div>
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div>
+        <label for="assunto">Assunto:</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Selecione um assunto</option>
+          <option value="duvida">Dúvida</option>
+          <option value="sugestao">Sugestão</option>
+          <option value="elogio">Elogio</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="confirmacao">
+        <label for="confirmacao">Confirmo que li e aceito os termos.</label>
+      </div>
+
+      <button type="submit" id="botao-enviar" disabled>Enviar</button>
+    </form>
+
+    <div id="mensagem-sucesso" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const checkbox = document.getElementById('confirmacao');
+    const botao = document.getElementById('botao-enviar');
+    const form = document.getElementById('formulario');
+    const mensagem = document.getElementById('mensagem-sucesso');
+
+    checkbox.addEventListener('change', () => {
+      botao.disabled = !checkbox.checked;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      mensagem.textContent = "🎉 Obrigado! Sua mensagem foi enviada com sucesso.";
+      form.reset();
+      botao.disabled = true;
+    });
+  </script>
+</body>
+</html>
